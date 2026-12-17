@@ -26,13 +26,28 @@
 </section>
 
 <section id="news">
-  <h2>Recent News</h2>
-  <ul>
+  <h2 class="news-heading">Recent News
+    <button id="news-toggle" class="news-toggle" type="button" aria-expanded="false" aria-controls="news-list">Show All &#9662;</button>
+  </h2>
+  <ul id="news-list" class="collapsed">
     <li> <p> [12/2026] Attending <i>NeurIPS</i> 2026 in Atlanta. Looking forward to connecting with old and new friends! </p> </li>
     <li> <p> [10/2026] Recognized as a <i>NeurIPS</i> 2026 Top Reviewer (top 8%). </p> </li>
     <li> <p> [09/2026] Our work characterizing the optimal sample complexity of learning an offline multi-armed bandit with KL-regularized objective is accepted by <i>NeurIPS</i> 2026. </p> </li>
     <li> <p> [09/2026] Our work showing that a faster rate of learning offline forward-KL regularized contextual bandits is achievable under single-policy concentrability is accepted by <i>NeurIPS</i> 2026 and selected as a <font color="red">Spotlight</font>. </p> </li>
   </ul>
+  <script>
+    (function () {
+      var list = document.getElementById('news-list');
+      var btn = document.getElementById('news-toggle');
+      var VISIBLE = 3;
+      if (list.children.length <= VISIBLE) { btn.style.display = 'none'; return; }
+      btn.addEventListener('click', function () {
+        var collapsed = list.classList.toggle('collapsed');
+        btn.setAttribute('aria-expanded', String(!collapsed));
+        btn.innerHTML = collapsed ? 'Show All &#9662;' : 'Recent Only &#9652;';
+      });
+    })();
+  </script>
 </section>
 
 <section id="research">
